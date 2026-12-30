@@ -11,12 +11,12 @@
       { id: 'p1', name: 'فحمات فرامل أمامية', pn: '04465-33480', car: 'تويوتا', model: 'كامري 2021–2023', pos: 'الفرامل — أمامي يمين', qty: 12, alts: ['04465-06140', '04466-33170'], price: 320, rival: 355, shown: true, img: 'part_brake_pads.jpg', sale: 'auto' },
       { id: 'p2', name: 'دينامو (مولد كهرباء)', pn: '27060-0T110', car: 'تويوتا', model: 'كورولا 2019–2022', pos: 'الكهرباء — يمين المحرك', qty: 4, alts: ['27060-37070'], price: 1450, rival: 1520, shown: true, img: 'part_alternator.jpg', sale: 'auto' },
       { id: 'p3', name: 'بطارية 70 أمبير', pn: '28800-YZZNB', car: 'نيسان', model: 'صني 2018–2023', pos: 'الكهرباء — حجرة المحرك', qty: 21, alts: [], price: 410, rival: 395, shown: true, img: 'part_battery.jpg', sale: 'manual' },
-      { id: 'p4', name: 'ممتص صدمات خلفي', pn: '48530-06420', car: 'تويوتا', model: 'كامري 2018–2021', pos: 'التعليق — خلفي يسار', qty: 6, alts: ['48530-06421'], price: 560, rival: 610, shown: false, img: 'suspension_shock.jpg', sale: 'manual' },
+      { id: 'p4', name: 'ممتص صدمات خلفي', pn: '48530-06420', car: 'تويوتا', model: 'كامري 2018–2021', pos: 'التعليق — خلفي يسار', qty: 6, alts: ['48530-06421'], price: 560, rival: 610, shown: false, img: 'car_springs.jpg', sale: 'manual' },
       { id: 'p5', name: 'جنط ألمنيوم 17 إنش', pn: '42611-06A10', car: 'لكزس', model: 'ES 2019–2022', pos: 'الإطارات — طقم', qty: 2, alts: [], price: 980, rival: 1050, shown: true, img: 'alloy_wheel.jpg', sale: 'auto' }
     ],
     scrapParts: [
       { id: 's1', name: 'دينامو مستعمل', car: 'تويوتا', model: 'كامري 2014', qty: 3, price: 480, shown: true, img: 'part_alternator.jpg' },
-      { id: 's2', name: 'باب خلفي يمين', car: 'هيونداي', model: 'إلنترا 2016', qty: 1, price: 750, shown: true, img: 'suspension_shock.jpg' },
+      { id: 's2', name: 'باب خلفي يمين', car: 'هيونداي', model: 'إلنترا 2016', qty: 1, price: 750, shown: true, img: 'carbon_spoiler.jpg' },
       { id: 's3', name: 'كمبروسر مكيف', car: 'نيسان', model: 'التيما 2015', qty: 2, price: 620, shown: false, img: 'part_battery.jpg' }
     ],
     orders: [
@@ -665,7 +665,7 @@
         '<div class="card"><div class="between"><span class="b sm">حالة الطلب</span><span class="pill info">' + esc(K.STAGES[o.stage - 1]) + '</span></div>' +
           '<div style="height:14px"></div>' + stepper(o.stage) + '</div>' +
         '<div class="card"><div class="b sm" style="margin-bottom:8px;">القطعة</div>' +
-          '<div class="row" style="align-items:flex-start;"><img class="thumb" style="width:56px;height:56px;border-radius:14px;object-fit:cover;" src="assets/images/part_brake_pads.jpg" alt="">' +
+          '<div class="row" style="align-items:flex-start;"><img class="thumb" style="width:56px;height:56px;border-radius:14px;object-fit:cover;" src="assets/images/products/part_brake_pads.jpg" alt="">' +
           '<div style="flex:1;"><div class="b sm">' + esc(o.part) + '</div><div class="xs muted ltr">04465-33480</div>' +
           '<div class="xs muted" style="margin-top:3px;">تويوتا كامري 2021–2023 · الكمية 1</div></div>' +
           '<span class="price-tag">' + money(o.total) + '</span></div></div>' +
@@ -676,7 +676,7 @@
         '<div class="card"><div class="between"><span class="b sm">العلامة المائية</span><span class="pill ' + (o.stage >= 2 ? 'ok' : '') + '">' + (o.stage >= 2 ? 'مضافة' : 'لم تُضف') + '</span></div>' +
           '<div style="height:10px"></div>' +
           '<div style="position:relative;border-radius:14px;overflow:hidden;">' +
-            '<img src="assets/images/part_brake_pads.jpg" style="width:100%;height:150px;object-fit:cover;display:block;" alt="">' +
+            '<img src="assets/images/products/part_brake_pads.jpg" style="width:100%;height:150px;object-fit:cover;display:block;" alt="">' +
             (o.stage >= 2 ? '<div style="position:absolute;inset:0;display:grid;place-items:center;"><span style="transform:rotate(-22deg);border:2px dashed rgba(255,255,255,.85);color:#fff;font-weight:900;font-size:.9rem;padding:6px 14px;border-radius:8px;background:rgba(15,23,42,.25);">كفو | فحص أمني معتمد</span></div>' : '') +
           '</div>' +
           '<div class="xs muted" style="margin-top:8px;line-height:1.8;">الصورة بالعلامة المائية هي اللي تظهر للمندوب وللعميل عند التسليم.</div></div>' +
@@ -1064,13 +1064,13 @@
         '<div class="card"><div class="between"><span class="b sm">حالة الطلب</span><span class="pill info">' + esc(S_STAGES[o.stage - 1]) + '</span></div>' +
           '<div style="height:14px"></div>' + stepper(o.stage) + '</div>' +
         '<div class="card"><div class="b sm" style="margin-bottom:8px;">القطعة</div>' +
-          '<div class="row" style="align-items:flex-start;"><img src="assets/images/part_alternator.jpg" style="width:56px;height:56px;border-radius:14px;object-fit:cover;" alt="">' +
+          '<div class="row" style="align-items:flex-start;"><img src="assets/images/products/part_alternator.jpg" style="width:56px;height:56px;border-radius:14px;object-fit:cover;" alt="">' +
           '<div style="flex:1;"><div class="b sm">' + esc(o.part) + '</div>' +
           '<div class="xs" style="color:#B45309;margin-top:3px;">' + ic('lock', 12) + ' رقم القطعة الأصلي مخفي — شاشة كفو</div></div>' +
           '<span class="price-tag">' + money(o.total) + '</span></div></div>' +
         '<div class="card"><div class="between"><span class="b sm">العلامة المائية على الصورة</span><span class="pill ok">مضافة</span></div>' +
           '<div style="height:10px"></div><div style="position:relative;border-radius:14px;overflow:hidden;">' +
-          '<img src="assets/images/part_alternator.jpg" style="width:100%;height:150px;object-fit:cover;display:block;" alt="">' +
+          '<img src="assets/images/products/part_alternator.jpg" style="width:100%;height:150px;object-fit:cover;display:block;" alt="">' +
           '<div style="position:absolute;inset:0;display:grid;place-items:center;"><span style="transform:rotate(-22deg);border:2px dashed rgba(255,255,255,.85);color:#fff;font-weight:900;font-size:.9rem;padding:6px 14px;border-radius:8px;background:rgba(15,23,42,.25);">كفو | فحص أمني معتمد</span></div></div></div>' +
         '<div class="card"><div class="b sm" style="margin-bottom:8px;">مطابقة صورة المندوب</div>' +
           '<div class="two"><div style="border:1.5px solid #B7E7C6;border-radius:12px;padding:8px;text-align:center;"><div class="xs muted">صورتك</div><div class="sm b" style="color:#15803D;">✓ مطابقة</div></div>' +
