@@ -207,7 +207,7 @@
   function partRow(p, i) {
     return '<div class="part-row" data-pid="' + p.id + '">' +
       '<div class="top">' +
-        '<img class="thumb" src="assets/images/' + p.img + '" alt="">' +
+        '<img class="thumb" src="assets/images/products/' + p.img + '" alt="">' +
         '<div style="flex:1;min-width:0;">' +
           '<div class="nm">' + esc(p.name) + '</div>' +
           '<div class="pn ltr">' + esc(p.pn) + '</div>' +
@@ -874,7 +874,7 @@
 
   function scrapRow(p) {
     return '<div class="part-row">' +
-      '<div class="top"><img class="thumb" src="assets/images/' + p.img + '" alt="">' +
+      '<div class="top"><img class="thumb" src="assets/images/products/' + p.img + '" alt="">' +
         '<div style="flex:1;min-width:0;"><div class="nm">' + esc(p.name) + '</div>' +
           '<div class="pn" style="color:#B45309;">' + esc(p.car) + ' · ' + esc(p.model) + '</div></div>' +
         '<label class="switch"><input type="checkbox" ' + (p.shown ? 'checked' : '') + ' onchange="KAFU.toast(this.checked?\'القطعة معروضة\':\'القطعة مخفية\')"><span class="track"></span></label></div>' +
