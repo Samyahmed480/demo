@@ -812,44 +812,40 @@
     }
 
     /* --------------------------------------------------------------------------
-       10. محاكي الديسكتوب المحكم
+       10. استجابة التابلت والديسكتوب بدون قصّ أو إطار مقيد
        -------------------------------------------------------------------------- */
-    @media (min-width: 769px) {
+    @media (min-width: 641px) {
       body:not(.in-mobile-frame) {
-        background: #E8EEF5;
         min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 16px 0;
+        padding: 28px 16px;
       }
 
       body:not(.in-mobile-frame) .screen-wrapper {
-        max-width: 412px;
-        height: 870px;
-        min-height: 870px;
-        max-height: 94vh;
-        border-radius: 38px;
-        box-shadow: 
-          0 25px 60px -15px rgba(15, 23, 42, 0.22),
-          0 0 0 1px rgba(226, 232, 240, 0.95),
-          0 0 0 8px #0F172A;
-        overflow-x: hidden;
-        overflow-y: auto;
-        background: #EBF3FC;
-        position: relative;
+        max-width: 480px;
+        min-height: auto;
+        height: auto;
+        margin: 0 auto;
+        padding: 18px 20px 22px;
       }
 
-      body:not(.in-mobile-frame) .bg-fluid-canvas {
-        position: absolute;
-        width: 412px;
-        height: 870px;
-        max-height: 94vh;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        border-radius: 38px;
-        overflow: hidden;
+      body:not(.in-mobile-frame) .bottom-sheet-content {
+        max-width: 520px;
+        border-radius: 26px;
+        margin: auto;
+      }
+
+      body:not(.in-mobile-frame) .bottom-sheet-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      body:not(.in-mobile-frame) .screen-wrapper {
+        max-width: 520px;
       }
     }
 

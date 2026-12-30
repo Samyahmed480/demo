@@ -14,7 +14,7 @@
   <style>
     .wizard-container {
       width: 100%;
-      max-width: 440px;
+      max-width: 100%;
       margin: 0 auto;
       padding: 16px;
       padding-bottom: 90px;
@@ -23,6 +23,24 @@
       box-sizing: border-box;
       overflow-x: hidden;
       min-height: 100vh;
+    }
+
+    @media (min-width: 641px) {
+      .wizard-container {
+        max-width: 640px;
+        padding: 24px 24px 90px;
+      }
+      .wizard-cards-col {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .wizard-container {
+        max-width: 780px;
+      }
     }
 
     /* الشريط العلوي */

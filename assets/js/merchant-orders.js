@@ -137,7 +137,7 @@ const KafuMerchantOrders = {
         </div>
 
         <!-- قائمة الطلبات -->
-        <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="orders-cards-grid">
           ${orders.length ? orders.map(o => this.renderOrderCard(o, info)).join('') : `
             <div class="glass" style="padding:28px 16px; text-align:center; color:var(--text-secondary);">
               <div style="font-size:1.8rem; margin-bottom:6px;">📥</div>

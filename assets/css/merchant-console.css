@@ -5,11 +5,12 @@
 
 .app {
   width: 100%;
-  max-width: 440px;
+  max-width: 100%;
   margin: 0 auto;
   min-height: 100vh;
   padding-bottom: 104px;
   position: relative;
+  overflow-x: hidden;
 }
 
 /* ---------- الشريط العلوي ---------- */

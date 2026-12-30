@@ -218,14 +218,13 @@ body, button, input, select, textarea, h1, h2, h3, h4, h5, h6, p, span, a, label
   }
 }
 
-/* الحاوية الرئيسية للتطبيق مع مساحة كافية بالأسفل */
+/* الحاوية الرئيسية للتطبيق متجاوبة لجميع الشاشات (هاتف، تابلت، كمبيوتر) */
 .app-container {
   width: 100%;
-  max-width: 440px;
+  max-width: 100%;
   margin: 0 auto;
   min-height: 100vh;
-  padding: var(--page-padding);
-  padding-bottom: 140px;
+  padding: 14px 14px calc(132px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   position: relative;
@@ -233,6 +232,19 @@ body, button, input, select, textarea, h1, h2, h3, h4, h5, h6, p, span, a, label
   min-width: 0;
   overflow-x: hidden;
   box-sizing: border-box;
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+}
+
+@media (max-width: 374px) {
+  html {
+    font-size: 13.75px;
+  }
+  .app-container {
+    padding: 10px 10px calc(124px + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 /* نصوص واتجاهات خاصة */
@@ -271,17 +283,27 @@ input:focus, button:focus, textarea:focus, select:focus {
   outline: none;
 }
 
-/* ضبط إطار الحاوية على الشاشات الكبيرة ليظهر بمظهر هاتف ذكي ناعم الحدود */
+/* شاشات التابلت والأجهزة اللوحية */
 @media (min-width: 641px) {
   .app-container {
-    max-width: 440px;
-    margin: 24px auto;
-    padding: 20px 20px 140px 20px;
+    max-width: 760px;
+    margin: 20px auto;
+    padding: 24px 26px 134px;
     border: 1.5px solid rgba(255, 255, 255, 0.85);
-    border-radius: 40px;
+    border-radius: 34px;
     box-shadow: 0 20px 60px rgba(45, 52, 95, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.5);
-    background: rgba(245, 244, 250, 0.72);
+    background: rgba(245, 244, 250, 0.74);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
+  }
+}
+
+/* شاشات اللابتوب والكمبيوتر الواسعة */
+@media (min-width: 1024px) {
+  .app-container {
+    max-width: 1120px;
+    margin: 24px auto;
+    padding: 28px 34px 128px;
+    border-radius: 38px;
   }
 }

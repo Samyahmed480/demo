@@ -114,7 +114,8 @@ const KafuAddProduct = {
           </button>
         </div>
 
-        <!-- منطقة التصوير / الماسح -->
+        <!-- منطقة التصوير وحقول التعرف متجاوبة على جميع الشاشات -->
+        <div class="upload-desktop-grid">
         <div class="glass" style="padding:14px; display:flex; flex-direction:column; gap:10px;">
           <div style="background:${isScrap ? '#FFFBEB' : '#EFF6FF'}; border:1px solid ${isScrap ? '#FDE68A' : '#BFDBFE'}; border-radius:12px; padding:9px 11px; font-size:0.76rem; color:${isScrap ? '#92400E' : '#1E3A8A'}; line-height:1.45;">
             ${isScrap
@@ -251,6 +252,7 @@ const KafuAddProduct = {
         </div>
 
         <!-- قائمة الأصناف المصورة متعددة الدفعة -->
+        </div>
         ${this.batchMode && this.batchQueue.length > 0 ? `
           <div class="glass" style="padding:14px; display:flex; flex-direction:column; gap:8px;">
             <div style="display:flex; justify-content:space-between; align-items:center;">

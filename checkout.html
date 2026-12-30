@@ -39,13 +39,40 @@
     }
 
     .checkout-app-wrapper {
-      max-width: 500px;
+      max-width: 540px;
       margin: 0 auto;
       min-height: 100vh;
       background: #F8FAFC;
       position: relative;
       padding-bottom: 120px;
       box-shadow: 0 0 40px rgba(0,0,0,0.06);
+    }
+
+    @media (min-width: 768px) {
+      .checkout-app-wrapper {
+        max-width: 760px;
+      }
+      .checkout-sticky-content,
+      .modal-sheet {
+        max-width: 760px !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .checkout-app-wrapper {
+        max-width: 980px;
+      }
+      .checkout-sticky-content {
+        max-width: 980px !important;
+      }
+      .modal-backdrop {
+        align-items: center !important;
+        padding: 24px;
+      }
+      .modal-sheet {
+        max-width: 640px !important;
+        border-radius: 24px !important;
+      }
     }
 
     /* أعلى الصفحة (Top Bar) */

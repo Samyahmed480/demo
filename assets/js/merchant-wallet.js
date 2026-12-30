@@ -214,7 +214,8 @@ const KafuMerchantWallet = {
             </div>
           </div>
 
-          <!-- 2. عداد نطاق السوق (Market Range Gauge) -->
+          <!-- 2. عداد نطاق السوق وشاشة الحساب متجاوبة للشاشات المتوسطة والكبيرة -->
+          <div class="wallet-desktop-grid">
           <div class="market-gauge-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
               <strong style="font-size:0.9rem; color:var(--text);">🧭 عداد نطاق السوق ومؤشر التنافسية</strong>
@@ -268,6 +269,7 @@ const KafuMerchantWallet = {
               </div>
             `).join('')}
           </div>
+          </div>
         ` : ''}
 
         ${activeTab === 'wallet' ? `
@@ -316,6 +318,7 @@ const KafuMerchantWallet = {
               </div>
             `).join('')}
           </div>
+          </div>
         ` : ''}
 
         ${activeTab === 'promo' ? `
@@ -338,6 +341,7 @@ const KafuMerchantWallet = {
               </div>
             `).join('')}
           </div>
+          </div>
         ` : ''}
 
         ${activeTab === 'disputes' ? `
@@ -359,6 +363,7 @@ const KafuMerchantWallet = {
                 </div>
               </div>
             `).join('')}
+          </div>
           </div>
         ` : ''}
 
@@ -388,6 +393,7 @@ const KafuMerchantWallet = {
                 <div style="margin-top:4px; color:#15803D;">💬 ${r.reply}</div>
               </div>
             `).join('')}
+          </div>
           </div>
         ` : ''}
       </div>

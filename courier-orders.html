@@ -32,13 +32,25 @@
 
     .courier-page-shell {
       width: 100%;
-      max-width: 680px;
+      max-width: 100%;
       min-height: 100vh;
       background: #FFFFFF;
       display: flex;
       flex-direction: column;
       box-shadow: 0 0 35px rgba(15, 23, 42, 0.06);
       position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .courier-page-shell {
+        max-width: 820px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .courier-page-shell {
+        max-width: 1060px;
+      }
     }
 
     /* Top Sticky Header */
