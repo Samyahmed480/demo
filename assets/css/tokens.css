@@ -3,7 +3,7 @@
    Refined Borders, Smooth Radius, and Glassmorphism
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700;800&display=swap');
+/* Google Fonts loaded via preconnect + <link> in HTML <head> to avoid render-blocking @import */
 
 :root {
   /* الخلفية والـ Blobs */
@@ -68,7 +68,7 @@
   --glass-bg-subtle: rgba(255, 255, 255, 0.45);
   --glass-border: rgba(255, 255, 255, 0.75);
   --glass-border-subtle: rgba(255, 255, 255, 0.45);
-  --glass-blur: blur(20px);
+  --glass-blur: blur(12px);
   --shadow: 0 8px 24px rgba(45, 52, 95, 0.05);
   --shadow-lg: 0 16px 36px rgba(35, 42, 85, 0.1);
   --shadow-sm: 0 4px 12px rgba(45, 52, 95, 0.03);
@@ -130,14 +130,17 @@ body, button, input, select, textarea, h1, h2, h3, h4, h5, h6, p, span, a, label
   overflow: hidden;
   pointer-events: none;
   z-index: -1;
+  contain: strict;
+  transform: translateZ(0);
 }
 
 .blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
+  filter: blur(44px);
   opacity: 0.85;
   will-change: transform;
+  contain: layout style paint;
 }
 
 .blob-1 {
