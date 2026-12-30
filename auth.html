@@ -1043,6 +1043,12 @@
       setTimeout(() => {
         if (selectedFinalRoleId === 'customer') {
           window.location.href = 'index.html';
+        } else if (['merchant_new', 'merchant_scrap', 'rep_oem', 'rep_scrap'].includes(selectedFinalRoleId)) {
+          window.location.href = 'merchant-orders.html';
+        } else if (selectedFinalRoleId === 'workshop') {
+          window.location.href = 'workshop-portal.html';
+        } else if (selectedFinalRoleId === 'courier') {
+          window.location.href = 'courier-portal.html';
         } else {
           window.location.href = 'account.html';
         }

@@ -1,0 +1,624 @@
+/* ==========================================================================
+   كفو (Kafu) - تنسيقات بوابة التاجر ومندوب المبيعات (متطابقة مع بوابة العميل)
+   Glassmorphism + Blobs + Stock-List + Stage Stepper + Market Gauge
+   ========================================================================== */
+
+/* توسيط وتنسيق حاوية بوابة التاجر لتطابق بوابة العميل */
+.merchant-hero-card {
+  position: relative;
+  background: var(--gradient-hero);
+  border-radius: 28px;
+  padding: 18px 18px 16px;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(10, 108, 255, 0.25);
+  margin-bottom: 14px;
+}
+
+.merchant-hero-card.scrap-theme {
+  background: linear-gradient(135deg, #1E293B 0%, #0F4C81 55%, #D97706 135%);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.25);
+}
+
+.merchant-hero-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.merchant-hero-sub {
+  font-size: 0.78rem;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.hero-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all var(--transition-fast);
+}
+
+.hero-mode-pill:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* شريط التنقل السفلي العائم لبوابة التاجر (5 تبويبات مرتبة) */
+.merchant-bottom-nav {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 440px;
+  height: 66px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 8px;
+}
+
+.merchant-nav-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 58px;
+  height: 52px;
+  padding: 4px 8px;
+  color: #64748B;
+  border-radius: 18px;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.merchant-nav-tab svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+}
+
+.merchant-nav-tab.active {
+  color: var(--primary);
+  background: var(--primary-light);
+  box-shadow: 0 4px 12px rgba(10, 108, 255, 0.14);
+}
+
+.merchant-nav-badge {
+  position: absolute;
+  top: 3px;
+  left: 8px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #EF4444;
+  color: #FFFFFF;
+  font-size: 0.62rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #FFFFFF;
+}
+
+/* بطاقات الإحصائيات الزجاجية */
+.merchant-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.merchant-kpi-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 10px 8px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.merchant-kpi-val {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.merchant-kpi-lbl {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* شريط فلاتر كبسولي (Pills Filter Bar) */
+.merchant-filter-scroll {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 0 10px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.merchant-filter-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.m-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.m-chip.active {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(10, 108, 255, 0.25);
+}
+
+.m-chip-count {
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  color: inherit;
+  font-weight: 800;
+}
+
+.m-chip.active .m-chip-count {
+  background: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+}
+
+/* قائمة الأسهم - عرض التاجر (Stock-Ticker Strip Rows) */
+.stock-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stock-strip-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 18px;
+  padding: 12px 13px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all var(--transition-fast);
+}
+
+.stock-strip-card.selected-row {
+  border-color: var(--primary);
+  background: #F4F8FF;
+  box-shadow: 0 6px 20px rgba(10, 108, 255, 0.14);
+}
+
+.stock-strip-card.hidden-listing {
+  opacity: 0.72;
+  background: rgba(248, 250, 252, 0.75);
+}
+
+.stock-strip-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stock-strip-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+}
+
+.stock-thumb-mini {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  flex-shrink: 0;
+}
+
+.stock-title-row {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+
+.stock-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.73rem;
+  color: var(--text-secondary);
+}
+
+.stock-oem-pill {
+  font-family: monospace;
+  font-weight: 800;
+  font-size: 0.72rem;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* فراغ التفاصيل بالوسط في شريط قائمة الأسهم */
+.stock-details-band {
+  background: rgba(241, 245, 249, 0.78);
+  border: 1px dashed #CBD5E1;
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.74rem;
+  color: #334155;
+}
+
+.stock-alts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.stock-alt-code {
+  font-family: monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  color: #475569;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+.stock-strip-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  flex-wrap: wrap;
+}
+
+/* زر التبديل: معروض / غير معروض بنهاية الشريط */
+.display-status-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.display-status-toggle.is-shown {
+  background: #DCFCE7;
+  color: #15803D;
+  border-color: #86EFAC;
+}
+
+.display-status-toggle.is-hidden {
+  background: #F1F5F9;
+  color: #64748B;
+  border-color: #CBD5E1;
+}
+
+/* شريط التحديد المتعدد العائم لتغيير السعر الجماعي */
+.bulk-action-bar {
+  position: fixed;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%) translateY(140px);
+  width: calc(100% - 28px);
+  max-width: 416px;
+  background: #0F172A;
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 12px 14px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.35);
+  z-index: 950;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bulk-action-bar.visible {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* شريط مراحل تجهيز الطلب (4 Stages Stepper) */
+.order-stages-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 8px 6px;
+}
+
+.order-stage-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #94A3B8;
+  position: relative;
+}
+
+.order-stage-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #E2E8F0;
+  color: #64748B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.order-stage-step.done {
+  color: #15803D;
+}
+
+.order-stage-step.done .order-stage-dot {
+  background: #22C55E;
+  color: #FFFFFF;
+}
+
+.order-stage-step.current {
+  color: var(--primary);
+}
+
+.order-stage-step.current .order-stage-dot {
+  background: var(--primary);
+  color: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(10, 108, 255, 0.18);
+}
+
+/* ملاحظة السعر المنافس الرمادية */
+.competitive-price-hint {
+  font-size: 0.75rem;
+  color: #64748B;
+  background: #F8FAFC;
+  border: 1px dashed #CBD5E1;
+  border-radius: 10px;
+  padding: 7px 10px;
+  line-height: 1.45;
+}
+
+/* العلامة المائية للتشليح */
+.tashlih-watermark-box {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid #F59E0B;
+}
+
+.tashlih-watermark-stamp {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.15) 0%, rgba(15, 23, 42, 0.55) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.tashlih-watermark-pill {
+  border: 1.5px dashed rgba(255, 255, 255, 0.85);
+  background: rgba(15, 23, 42, 0.45);
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  transform: rotate(-10deg);
+}
+
+/* عداد نطاق السوق (Market Gauge) */
+.market-gauge-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+/* القائمة الجانبية (Drawer) لبوابة التاجر */
+.merchant-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(5px);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.merchant-drawer-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.merchant-drawer-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 310px;
+  max-width: 85vw;
+  background: #FFFFFF;
+  z-index: 10000;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  box-shadow: -10px 0 36px rgba(15, 23, 42, 0.2);
+}
+
+.merchant-drawer-backdrop.active .merchant-drawer-panel {
+  transform: translateX(0);
+}
+
+/* مودال عام صلب الوضوح مثل بوابة العميل */
+.solid-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+  z-index: 10000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+@media (min-width: 641px) {
+  .solid-modal-backdrop {
+    align-items: center;
+    padding: 20px;
+  }
+}
+
+.solid-modal-sheet {
+  background: #FFFFFF;
+  width: 100%;
+  max-width: 480px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 28px 28px 0 0;
+  padding: 20px 18px 26px;
+  box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 641px) {
+  .solid-modal-sheet {
+    border-radius: 26px;
+  }
+}
+
+.form-input-clean {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  color: var(--text);
+  transition: border-color var(--transition-fast);
+}
+
+.form-input-clean:focus {
+  border-color: var(--primary);
+  background: #FFFFFF;
+}
+
+.tab-pills-bar {
+  display: grid;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 4px;
+  margin-bottom: 14px;
+}
+
+.tab-pill-btn {
+  height: 38px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.tab-pill-btn.active {
+  background: var(--primary);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(10, 108, 255, 0.24);
+}

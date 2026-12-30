@@ -713,14 +713,28 @@
             </div>
           </div>
 
-          <!-- 5. مندوب مبيعات وتسويق -->
-          <div class="cat-select-card" onclick="selectRoleAndOpenForm('rep_oem', 'مندوب مبيعات وتسويق', '💼')">
+          <!-- 5. مندوب مبيعات قطع جديدة -->
+          <div class="cat-select-card" onclick="selectRoleAndOpenForm('rep_oem', 'مندوب مبيعات قطع جديدة (أصلي وتجاري)', '💼')">
             <div class="cat-card-icon-box" style="background:#EDE9FE; color:#7C3AED;">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
             </div>
             <div class="cat-card-body">
-              <span class="cat-card-title-text">مندوب مبيعات وتسويق</span>
-              <span class="cat-card-desc-text">إدارة عروض الأسعار والطلبات الميدانية والعمولات</span>
+              <span class="cat-card-title-text">مندوب مبيعات قطع جديدة</span>
+              <span class="cat-card-desc-text">نفس واجهة تاجر القطع الجديدة (أصلي وتجاري) مع التسعير التلقائي/اليدوي</span>
+            </div>
+            <div class="cat-card-chevron">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </div>
+          </div>
+
+          <!-- 5-ب. مندوب مبيعات تشاليح ومستعمل -->
+          <div class="cat-select-card" onclick="selectRoleAndOpenForm('rep_scrap', 'مندوب مبيعات تشاليح ومستعمل', '🛠️')">
+            <div class="cat-card-icon-box" style="background:#FEF3C7; color:#D97706;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><circle cx="17" cy="18.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/></svg>
+            </div>
+            <div class="cat-card-body">
+              <span class="cat-card-title-text">مندوب مبيعات تشاليح</span>
+              <span class="cat-card-desc-text">نفس شاشة التشليح بدون تعدد بائعين مع التسعير التلقائي/اليدوي</span>
             </div>
             <div class="cat-card-chevron">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -1226,15 +1240,18 @@
             </div>
           </div>
         `;
-      } else if (roleKey === 'rep_oem') {
-        if (nameLabel) nameLabel.textContent = 'اسم مندوب المبيعات الميداني:';
+      } else if (roleKey === 'rep_oem' || roleKey === 'rep_scrap') {
+        if (nameLabel) nameLabel.textContent = roleKey === 'rep_scrap' ? 'اسم مندوب التشاليح:' : 'اسم مندوب قطع الغيار الجديدة:';
         if (nameInput) nameInput.placeholder = 'مثال: فهد بن عبدالله السبيعي';
         customWrap.innerHTML = `
           <div class="form-item-wrap">
-            <label class="form-item-label">الموزع أو الوكالة التابع لها:</label>
+            <label class="form-item-label">خيار التسعير الافتراضي:</label>
             <div class="form-input-shell">
-              <span class="input-icon-slot">🏢</span>
-              <input type="text" id="customSupplier" class="form-core-input" placeholder="مثال: مستودع العبيكان لقطع الغيار" required />
+              <span class="input-icon-slot">⚡</span>
+              <select id="customSupplier" class="form-core-input">
+                <option value="تسعير تلقائي">تسعير تلقائي ⚡</option>
+                <option value="تسعير يدوي">تسعير يدوي ✏️</option>
+              </select>
             </div>
           </div>
         `;
@@ -1512,7 +1529,7 @@
       showToastMessage(`تم إنشاء وتوثيق حسابك بنجاح! مرحباً بك يا ${nameVal}`);
 
       setTimeout(() => {
-        if (activeRole === 'merchant_new' || activeRole === 'merchant_scrap') {
+        if (activeRole === 'merchant_new' || activeRole === 'merchant_scrap' || activeRole === 'rep_oem' || activeRole === 'rep_scrap') {
           window.location.href = 'merchant-orders.html';
         } else if (activeRole === 'workshop') {
           window.location.href = 'workshop-portal.html';
@@ -1535,7 +1552,8 @@
         workshop: { title: 'مهندس ورشة صيانة', icon: '🛠️' },
         courier: { title: 'كابتن توصيل لوجستي', icon: '🚚' },
         merchant_scrap: { title: 'تشليح ومستعمل (سكراب)', icon: '♻️' },
-        rep_oem: { title: 'مندوب مبيعات وتسويق', icon: '💼' },
+        rep_oem: { title: 'مندوب مبيعات قطع جديدة', icon: '💼' },
+        rep_scrap: { title: 'مندوب مبيعات تشاليح', icon: '🛠️' },
         customer: { title: 'عميل / أفراد', icon: '👤' }
       };
 
